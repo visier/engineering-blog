@@ -2,17 +2,16 @@
 ---
 
 :root {
-  --visier-ink: #14212b;
-  --visier-heading: #071a25;
-  --visier-text: #354858;
-  --visier-muted: #657788;
-  --visier-accent: #006f8f;
-  --visier-accent-dark: #004f66;
-  --visier-surface: #f6f8fa;
-  --visier-paper: #ffffff;
-  --visier-border: #dce5eb;
-  --visier-rule: #edf2f5;
-  --visier-code: #f3f6f8;
+  --visier-text: #0f0f0e;
+  --visier-muted: #645951;
+  --visier-accent: #f1481d;
+  --visier-accent-text: #a32e10;
+  --visier-accent-dark: #7e240d;
+  --visier-surface: #f3eee8;
+  --visier-paper: #fbf8f4;
+  --visier-border: #e0d6cc;
+  --visier-rule: #ece3da;
+  --visier-code: #313130;
 }
 
 * {
@@ -38,6 +37,7 @@ body {
 .site-header {
   background: var(--visier-paper);
   border-bottom: 1px solid var(--visier-border);
+  border-top: 3px solid var(--visier-accent);
 }
 
 .site-header__inner,
@@ -52,7 +52,7 @@ body {
 }
 
 .site-title {
-  color: var(--visier-heading);
+  color: var(--visier-text);
   font-size: 0.95rem;
   font-weight: 700;
   letter-spacing: 0;
@@ -60,7 +60,7 @@ body {
 }
 
 .site-title:visited {
-  color: var(--visier-heading);
+  color: var(--visier-text);
 }
 
 .site-nav {
@@ -81,6 +81,7 @@ body {
 .site-nav a:focus {
   color: var(--visier-accent-dark);
   text-decoration: underline;
+  text-decoration-color: var(--visier-accent);
   text-underline-offset: 0.18em;
 }
 
@@ -92,7 +93,7 @@ body {
   background: var(--visier-paper);
   border: 1px solid var(--visier-border);
   border-radius: 8px;
-  box-shadow: 0 18px 48px rgba(20, 33, 43, 0.06);
+  box-shadow: 0 18px 48px rgba(15, 15, 14, 0.06);
   margin: 0 auto;
   max-width: 880px;
   padding: clamp(1.6rem, 4vw, 3rem);
@@ -122,7 +123,7 @@ h3,
 h4,
 h5,
 h6 {
-  color: var(--visier-heading);
+  color: var(--visier-text);
   font-weight: 700;
   letter-spacing: 0;
   line-height: 1.18;
@@ -166,25 +167,30 @@ li + li {
 }
 
 strong {
-  color: var(--visier-ink);
   font-weight: 700;
 }
 
 a {
-  color: var(--visier-accent);
+  color: var(--visier-accent-text);
   font-weight: 600;
-  text-decoration-color: rgba(0, 111, 143, 0.35);
+  text-decoration-color: var(--visier-accent);
   text-decoration-thickness: 0.08em;
   text-underline-offset: 0.16em;
 }
 
 a:visited {
-  color: #5b4aa0;
+  color: var(--visier-accent-dark);
 }
 
-a:hover {
+a:hover,
+a:focus-visible {
   color: var(--visier-accent-dark);
   text-decoration-color: currentColor;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--visier-accent);
+  outline-offset: 2px;
 }
 
 hr {
@@ -194,9 +200,9 @@ hr {
 }
 
 blockquote {
-  background: #f8fbfc;
+  background: var(--visier-surface);
   border-left: 4px solid var(--visier-accent);
-  color: var(--visier-ink);
+  color: var(--visier-text);
   font-size: 1rem;
   margin-left: 0;
   margin-right: 0;
@@ -215,17 +221,19 @@ pre {
 }
 
 code {
-  background: var(--visier-code);
+  background: var(--visier-surface);
   border: 1px solid var(--visier-border);
   border-radius: 4px;
-  color: #263746;
+  color: var(--visier-text);
   padding: 0.08rem 0.28rem;
 }
 
-pre {
+pre,
+.highlighter-rouge pre.highlight {
   background: var(--visier-code);
   border: 1px solid var(--visier-border);
   border-radius: 8px;
+  color: var(--visier-paper);
   overflow-x: auto;
   padding: 0.8rem;
 }
@@ -233,7 +241,35 @@ pre {
 pre code {
   background: transparent;
   border: 0;
+  color: inherit;
   padding: 0;
+}
+
+.highlighter-rouge > .highlight {
+  background: transparent;
+}
+
+// Minima's syntax colors are designed for a light background.
+.highlight pre code span {
+  color: inherit;
+}
+
+.highlight pre code .k,
+.highlight pre code .kd,
+.highlight pre code .kn {
+  color: #ffab91;
+}
+
+.highlight pre code .s,
+.highlight pre code .s1,
+.highlight pre code .s2 {
+  color: #f4d39b;
+}
+
+.highlight pre code .c,
+.highlight pre code .c1,
+.highlight pre code .cm {
+  color: #c4bab2;
 }
 
 img {
@@ -267,7 +303,7 @@ img {
 }
 
 .diagram-zoom:focus-visible {
-  outline: 3px solid rgba(0, 111, 143, 0.45);
+  outline: 3px solid var(--visier-accent);
   outline-offset: 3px;
 }
 
@@ -277,7 +313,7 @@ body.diagram-lightbox-open {
 
 .diagram-lightbox {
   align-items: center;
-  background: rgba(7, 26, 37, 0.88);
+  background: rgba(15, 15, 14, 0.88);
   display: flex;
   inset: 0;
   justify-content: center;
@@ -308,7 +344,7 @@ body.diagram-lightbox-open {
 
 .diagram-lightbox__close {
   align-items: center;
-  background: rgba(7, 26, 37, 0.9);
+  background: rgba(15, 15, 14, 0.9);
   border: 1px solid rgba(255, 255, 255, 0.75);
   border-radius: 50%;
   color: #fff;
@@ -354,8 +390,8 @@ td {
 }
 
 th {
-  background: #f3f8fa;
-  color: var(--visier-heading);
+  background: var(--visier-surface);
+  color: var(--visier-text);
   font-weight: 700;
 }
 
